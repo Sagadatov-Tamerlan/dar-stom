@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Dar Stom — Стоматологическая клиника в Астане</title>
+  <meta name="description" content="Бережная стоматология в Астане — лечение без боли, честный план с первого визита и оплата через Kaspi Red / Рассрочка 0-0-12." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284C7'/%3E%3Cpath d='M16 7.5c-2.2 0-3.3 1-4.8 1C8.8 8.5 7 10.4 7 13.4c0 3.2 1.3 6.2 2.4 9 .7 1.7 1.9 2.1 2.7 1.1.8-1 1.4-3.7 2.4-3.7h3c1 0 1.6 2.7 2.4 3.7.8 1 2 .6 2.7-1.1 1.1-2.8 2.4-5.8 2.4-9 0-3-1.8-4.9-4.2-4.9-1.5 0-2.6-1-4.8-1z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            emeraldStatus: '#10B981',
+          },
+          boxShadow: {
+            'medical': '0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 4px 16px -4px rgba(2, 132, 199, 0.06)',
+            'card': '0 10px 30px -10px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    .service-pill.is-active {
+      border-color: #0284C7;
+      background-color: #F0F9FF;
+      color: #0369A1;
+      box-shadow: 0 0 0 1px #0284C7;
+    }
+    .service-pill.is-active .pill-check {
+      background-color: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- 1. STICKY HEADER -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-600 text-white shadow-sm shadow-sky-600/20 transition-transform duration-200 group-hover:scale-[1.03]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4.5c-1.8 0-2.7.9-4 .9-2 0-3.5 1.6-3.5 4.2 0 2.8 1.1 5.4 2.1 7.8.6 1.4 1.6 1.8 2.3.9.7-.9 1.2-3.2 2.1-3.2h2c.9 0 1.4 2.3 2.1 3.2.7.9 1.7.5 2.3-.9 1-2.4 2.1-5 2.1-7.8 0-2.6-1.5-4.2-3.5-4.2-1.3 0-2.2-.9-4-.9z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display block text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">DAR STOM</span>
+          <span class="block text-[11px] font-medium text-slate-500 sm:text-xs">Стоматологическая клиника • Астана</span>
+        </div>
+      </a>
+
+      <!-- Right Action -->
+      <div class="flex items-center gap-3">
+        <span class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200/70 md:inline-flex">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Открыто • Бесплатная консультация
+        </span>
+        <a
+          href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8E%20Dar%20Stom"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-sky-600/20 transition-all hover:bg-sky-700 active:scale-[0.98] sm:px-4 sm:text-sm"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+          </svg>
+          <span>Запись в WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50/90 via-white to-white pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+      <!-- Subtle Medical Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -z-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-100/70 via-cyan-50/50 to-emerald-50/40 blur-3xl"></div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-7">
+            <!-- Trust Badge -->
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm sm:text-sm">
+              <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span>Стоматология в Астане</span>
+              <span class="text-slate-300">•</span>
+              <span class="inline-flex items-center gap-1 font-semibold text-slate-900">
+                <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                Высокий рейтинг в 2ГИС
+              </span>
+            </div>
+
+            <!-- H1 -->
+            <h1 class="mt-5 text-[28px] font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+              Бережная стоматология в Астане —
+              <span class="bg-gradient-to-r from-sky-600 to-sky-500 bg-clip-text text-transparent">лечение без боли</span>
+              и честный план с первого визита
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
+              Проведём точную диагностику, составим понятный план лечения без навязанных услуг и вернём здоровую улыбку. Доступна оплата через <span class="font-semibold text-slate-800">Kaspi Red / Рассрочка</span>.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+              <a
+                href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8E%20Dar%20Stom"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-sky-600 px-6 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition-all hover:bg-sky-700 hover:shadow-sky-600/30 active:scale-[0.99] sm:text-base"
+              >
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+                </svg>
+                <span>Записаться на консультацию в WhatsApp</span>
+              </a>
+
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-4 text-center text-sm font-semibold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 sm:text-base"
+              >
+                <span>Услуги и направления</span>
+                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Subtle Micro-Proof -->
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 sm:text-sm">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Бесплатная консультация
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Фиксированный план лечения
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Express Booking UI Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl border border-slate-200/90 bg-white p-5 shadow-medical sm:p-6">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Экспресс-запись в клинику</span>
+                  <h2 class="mt-1 text-lg font-bold leading-snug text-slate-900">
+                    Выберите направление для расчёта или записи
+                  </h2>
+                </div>
+                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200/80">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  Онлайн
+                </span>
+              </div>
+
+              <!-- 4 Clickable Service Tags -->
+              <div id="service-selector" class="mt-4 grid grid-cols-1 gap-2.5" role="radiogroup" aria-label="Выберите направление">
+                <button
+                  type="button"
+                  data-service="Бесплатный осмотр и диагностика"
+                  class="service-pill is-active group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-700 transition-all hover:border-sky-300 hover:bg-sky-50/40"
+                >
+                  <span class="flex items-center gap-3">
+                    <span class="pill-check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 6.2L5 8.7L9.5 3.5" />
+                      </svg>
+                    </span>
+                    <span>Бесплатный осмотр и диагностика</span>
+                  </span>
+                  <span class="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">0 ₸</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-service="Лечение кариеса и пульпита"
+                  class="service-pill group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-700 transition-all hover:border-sky-300 hover:bg-sky-50/40"
+                >
+                  <span class="flex items-center gap-3">
+                    <span class="pill-check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 6.2L5 8.7L9.5 3.5" />
+                      </svg>
+                    </span>
+                    <span>Лечение кариеса и пульпита</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-service="Имплантация и протезирование"
+                  class="service-pill group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-700 transition-all hover:border-sky-300 hover:bg-sky-50/40"
+                >
+                  <span class="flex items-center gap-3">
+                    <span class="pill-check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 6.2L5 8.7L9.5 3.5" />
+                      </svg>
+                    </span>
+                    <span>Имплантация и протезирование</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-service="Чистка AirFlow и отбеливание"
+                  class="service-pill group flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-700 transition-all hover:border-sky-300 hover:bg-sky-50/40"
+                >
+                  <span class="flex items-center gap-3">
+                    <span class="pill-check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 text-transparent transition-colors">
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 6.2L5 8.7L9.5 3.5" />
+                      </svg>
+                    </span>
+                    <span>Чистка AirFlow и отбеливание</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Dynamic WhatsApp CTA -->
+              <a
+                id="express-wa-btn"
+                href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%3A%20%D0%91%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%B8%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B0.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Dar%20Stom"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-600 active:scale-[0.99] sm:text-base"
+              >
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+                </svg>
+                <span>Перейти в WhatsApp</span>
+              </a>
+
+              <!-- Bottom Info Strip -->
+              <div class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-center text-xs font-medium text-slate-600">
+                <svg class="h-4 w-4 shrink-0 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Отвечаем в WhatsApp за 3 минуты • <strong class="font-semibold text-slate-800">Kaspi 0-0-12</strong></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES, TRUST BAR & FINAL CTA -->
+    <section id="services" class="border-t border-slate-200/70 bg-slate-50 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Heading -->
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-200/70">
+            Направления клиники
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Ключевые направления и преимущества
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Современное оборудование, бережный подход и прозрачная стоимость на каждом этапе лечения.
+          </p>
+        </div>
+
+        <!-- 4 Service Cards Grid -->
+        <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+
+          <!-- Card 1 -->
+          <div class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-medical">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-inset ring-sky-100 transition-colors group-hover:bg-sky-600 group-hover:text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-base font-bold text-slate-900">Терапия без боли</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Современная анестезия и лечение под контролем.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-medical">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-inset ring-sky-100 transition-colors group-hover:bg-sky-600 group-hover:text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 8.5C7 5.8 8.8 4 11 4c.8 0 1 .4 1 .4s.2-.4 1-.4c2.2 0 4 1.8 4 4.5 0 2.1-.9 4-1.8 5.5H8.8C7.9 12.5 7 10.6 7 8.5z" />
+                <path d="M9.5 14v2.5M14.5 14v2.5M10 16.5h4M10.5 19h3M11.2 21h1.6" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-base font-bold text-slate-900">Имплантация и коронки</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Восстановление зубов с гарантией на работу.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-medical">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-inset ring-sky-100 transition-colors group-hover:bg-sky-600 group-hover:text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12c2.5 3.5 5.2 5 8 5s5.5-1.5 8-5" />
+                <rect x="6.5" y="10" width="3" height="3" rx="0.6" />
+                <rect x="10.5" y="11" width="3" height="3" rx="0.6" />
+                <rect x="14.5" y="10" width="3" height="3" rx="0.6" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-base font-bold text-slate-900">Ортодонтия (брекеты и элайнеры)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Исправление прикуса для взрослых и детей.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-medical">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-inset ring-sky-100 transition-colors group-hover:bg-sky-600 group-hover:text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z" />
+                <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-base font-bold text-slate-900">Профгигиена и эстетика</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Бережное удаление налёта, камня и укрепление эмали.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Trust Bar (3 Metrics in a Row) -->
+        <div class="mt-8 grid grid-cols-1 divide-y divide-slate-200/80 rounded-2xl border border-slate-200 bg-white shadow-sm sm:mt-10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div class="flex items-center gap-4 p-5 sm:p-6">
+            <span class="font-display text-2xl font-extrabold tracking-tight text-sky-600 sm:text-3xl">100%</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Гарантия на лечение</div>
+              <div class="text-xs text-slate-500">Договор и прозрачный план</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-5 sm:p-6">
+            <span class="font-display text-2xl font-extrabold tracking-tight text-sky-600 sm:text-3xl">5 этапов</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Стерильность по стандартам</div>
+              <div class="text-xs text-slate-500">Контроль инструментов класса B</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-5 sm:p-6">
+            <span class="font-display text-2xl font-extrabold tracking-tight text-emerald-600 sm:text-3xl">0-0-12</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Удобная оплата Kaspi</div>
+              <div class="text-xs text-slate-500">Kaspi Red и рассрочка без переплат</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA Banner -->
+        <div class="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 p-6 text-white shadow-medical sm:mt-10 sm:p-10">
+          <div class="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-sky-500/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+          <div class="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-inset ring-white/15">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Свободные окна на сегодня
+              </span>
+              <h2 class="mt-3 text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl lg:text-[26px]">
+                Беспокоит зуб или нужен плановый осмотр? Напишите в WhatsApp — подберём удобное время уже сегодня
+              </h2>
+            </div>
+
+            <a
+              href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%20Dar%20Stom"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-sky-500 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:bg-sky-400 active:scale-[0.98] sm:w-auto sm:text-base"
+            >
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.88-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+              </svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMALIST FOOTER -->
+  <footer class="border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <p class="text-sm font-semibold text-slate-900">
+        Dar Stom — Стоматологическая клиника в Астане
+      </p>
+      <p class="text-xs text-slate-500">
+        Концепт главной страницы разработан специально для Dar Stom
+      </p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS: Express Booking Service Selector -->
+  <script>
+    const waBtn = document.getElementById('express-wa-btn');
+    const pills = document.querySelectorAll('.service-pill');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        const text = `Здравствуйте! Интересует направление: ${pill.dataset.service}. Хочу записаться в Dar Stom`;
+        waBtn.href = `https://wa.me/77000000000?text=${encodeURIComponent(text)}`;
+      });
+    });
+  </script>
+</body>
+</html>
